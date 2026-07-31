@@ -156,6 +156,15 @@ def evaluate(arguments: argparse.Namespace) -> dict[str, object]:
                     "asr_latency_ms": file["latency_ms"],
                     "input_words": len(words),
                     "turns": len(decision.turns),
+                    "assignments": [
+                        {
+                            "start_word_index": turn.start_word_index,
+                            "end_word_index": turn.end_word_index,
+                            "role": turn.role,
+                            "confidence": turn.confidence,
+                        }
+                        for turn in decision.turns
+                    ],
                     "speaker_attributed_wer": _counts_json(attributed),
                 }
             )
